@@ -29,6 +29,8 @@ func parseCommand(input string) {
 			fmt.Fprintln(os.Stderr, "exit: syntax error")
 		}
 		buildin_exit(s)
+	case "echo":
+		fmt.Fprintln(os.Stdout, strings.Join(command[1:], " "))
 	default:
 		fmt.Fprintln(os.Stdout, input[:len(input)-1]+": command not found")
 	}
