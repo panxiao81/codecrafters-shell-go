@@ -4,6 +4,8 @@ import (
 	"bufio"
 	"fmt"
 	"os"
+	"strconv"
+	"strings"
 )
 
 func main() {
@@ -14,7 +16,25 @@ func main() {
 		if err != nil {
 			panic(err)
 		}
-		fmt.Fprintln(os.Stdout, command[:len(command)-1]+": command not found")
+		parseCommand(command)
+	}
+}
+
+func parseCommand(input string) {
+	command := strings.Fields(input)
+	switch command[0] {
+	case "exit":
+		s, err := strconv.Atoi(command[1])
+		if err != nil {
+			fmt.Fprintln(os.Stderr, "exit: syntax error")
+		}
+		buildin_exit(s)
+	default:
+		fmt.Fprintln(os.Stdout, input[:len(input)-1]+": command not found")
 	}
 
+}
+
+func buildin_exit(status int) {
+	os.Exit(status)
 }
