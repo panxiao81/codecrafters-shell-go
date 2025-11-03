@@ -7,10 +7,14 @@ import (
 )
 
 func main() {
-	fmt.Fprint(os.Stdout, "$ ")
-	command, err := bufio.NewReader(os.Stdin).ReadString('\n')
-	if err != nil {
-		panic(err)
+	// REPL loop
+	for {
+		fmt.Fprint(os.Stdout, "$ ")
+		command, err := bufio.NewReader(os.Stdin).ReadString('\n')
+		if err != nil {
+			panic(err)
+		}
+		fmt.Fprintln(os.Stdout, command[:len(command)-1]+": command not found")
 	}
-	fmt.Fprintln(os.Stdout, command[:len(command)-1]+": command not found")
+
 }
