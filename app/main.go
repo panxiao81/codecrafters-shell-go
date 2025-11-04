@@ -4,9 +4,16 @@ import (
 	"bufio"
 	"fmt"
 	"os"
+	"slices"
 	"strconv"
 	"strings"
 )
+
+var buildinCommand = []string{
+	"exit",
+	"echo",
+	"type",
+}
 
 func main() {
 	// REPL loop
@@ -31,10 +38,21 @@ func parseCommand(input string) {
 		buildin_exit(s)
 	case "echo":
 		fmt.Fprintln(os.Stdout, strings.Join(command[1:], " "))
+	case "type":
+		buildinType(command[1])
 	default:
 		fmt.Fprintln(os.Stdout, input[:len(input)-1]+": command not found")
 	}
 
+}
+
+func buildinType(argv string) {
+	if slices.Contains(buildinCommand, argv) {
+		fmt.Fprintln(os.Stdout, argv+" is a shell builtin")
+		// TODO: executable files
+	} else {
+		fmt.Fprintln(os.Stdout, argv+": not found")
+	}
 }
 
 func buildin_exit(status int) {
