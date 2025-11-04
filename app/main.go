@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"fmt"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"slices"
 	"strconv"
@@ -42,7 +43,19 @@ func parseCommand(input string) {
 	case "type":
 		buildinType(command[1])
 	default:
-		fmt.Fprintln(os.Stdout, input[:len(input)-1]+": command not found")
+		execCommand(command[0], command[1:])
+	}
+
+}
+
+func execCommand(cmd string, arg []string) {
+	c := exec.Command(cmd, arg...)
+	c.Stdin = os.Stdin
+	c.Stdout = os.Stdout
+	c.Stderr = os.Stderr
+	err := c.Run()
+	if err != nil {
+		fmt.Fprintln(os.Stdout, cmd+": command not found")
 	}
 
 }
