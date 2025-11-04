@@ -15,6 +15,7 @@ var buildinCommand = []string{
 	"exit",
 	"echo",
 	"type",
+	"pwd",
 }
 
 func main() {
@@ -42,10 +43,20 @@ func parseCommand(input string) {
 		fmt.Fprintln(os.Stdout, strings.Join(command[1:], " "))
 	case "type":
 		buildinType(command[1])
+	case "pwd":
+		buildinPwd()
 	default:
 		execCommand(command[0], command[1:])
 	}
 
+}
+
+func buildinPwd() {
+	dir, err := os.Getwd()
+	if err != nil {
+		panic(err)
+	}
+	fmt.Fprintln(os.Stdout, dir)
 }
 
 func execCommand(cmd string, arg []string) {
